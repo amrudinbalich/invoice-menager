@@ -2,11 +2,17 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\StatusController;
+use App\Http\Controllers\Api\V1\StatusController;
+use App\Http\Controllers\Api\V1\InoviceController;
 
 Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
+Route::group([ 'prefix' => '/v1' ], function () {
 
-Route::get('/status', [StatusController::class, 'getStatus']);
+    Route::get('/status', [StatusController::class, 'getStatus']);
+
+    Route::apiResource('inovice', InoviceController::class);
+
+});
