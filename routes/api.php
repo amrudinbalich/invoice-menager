@@ -2,15 +2,11 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\StatusController;
 
 Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
 
-Route::get('/status', function () {
-    return response()->json([
-        'status' => 'UP',
-        'version' => '1.0 BETA'
-    ]);
-});
+Route::get('/status', [StatusController::class, 'getStatus']);

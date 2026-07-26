@@ -15,6 +15,10 @@ return [
 
     'name' => env('APP_NAME', 'Laravel'),
 
+    'version' => env('APP_VERSION', '1.0'), // dev note: non-standard laravel app.php variable...
+
+    'dev_studio' => env('APP_DEV_STUDIO', 'Balic Development'), 
+    
     /*
     |--------------------------------------------------------------------------
     | Application Environment
